@@ -1,1 +1,0 @@
-# Astrovision-Advanced
