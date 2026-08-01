@@ -18,7 +18,7 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms
 from PIL import Image
-import lightning.pytorch as pl
+import pytorch_lightning as pl
 from zoobot.pytorch.training import finetune
 import h5py
 
@@ -104,7 +104,8 @@ class GalaxyDataset(Dataset):
         if self.transform:
             img = self.transform(img)
 
-        return img, label
+        # Zoobot expects a dict with 'image' and 'label' keys, not a plain tuple
+        return {'image': img, 'label': label}
 
 
 # ==========================================
@@ -206,7 +207,8 @@ def main():
     model = finetune.FinetuneableZoobotClassifier(
         name='hf_hub:mwalmsley/zoobot-encoder-convnext_nano',
         num_classes=NUM_CLASSES,
-        learning_rate=LEARNING_RATE
+        learning_rate=LEARNING_RATE,
+        label_col='label'       # must match the key we return from __getitem__
     )
 
     # 6. Set up trainer
