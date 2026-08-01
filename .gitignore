@@ -4,6 +4,9 @@ venv/
 # Dataset — 2.5GB, too large for GitHub
 data/
 
+# Trained model weights
+model/
+
 # PyTorch Lightning auto-generated logs
 model/lightning_logs/
 *.yaml
