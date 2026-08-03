@@ -95,25 +95,27 @@ else:
 # ZOOBOT — Load fine-tuned model
 # ==========================================
 CHECKPOINT_PATH = 'model/zoobot_finetuned.ckpt'
+HF_REPO = 'zev-walker/astrovision-advanced'
+HF_FILENAME = 'zoobot_finetuned.ckpt'
 
 @st.cache_resource
 def load_zoobot_model():
-    """
-    Loads the fine-tuned Zoobot model from the saved checkpoint.
-    @st.cache_resource means this only runs once — the model stays
-    in memory across all user interactions.
-    """
-    if not os.path.exists(CHECKPOINT_PATH):
-        return None
-
     from zoobot.pytorch.training import finetune
+    from huggingface_hub import hf_hub_download
 
-    # load_from_checkpoint restores all weights and hyperparameters
-    # that were saved by the trainer in train.py
+    if not os.path.exists(CHECKPOINT_PATH):
+        os.makedirs('model', exist_ok=True)
+        with st.spinner('Downloading model from Hugging Face...'):
+            hf_hub_download(
+                repo_id=HF_REPO,
+                filename=HF_FILENAME,
+                local_dir='model'
+            )
+
     model = finetune.FinetuneableZoobotClassifier.load_from_checkpoint(
         CHECKPOINT_PATH
     )
-    model.eval()   # switch to inference mode (disables dropout etc.)
+    model.eval()
     return model
 
 def get_image_transform():
