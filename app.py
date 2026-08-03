@@ -147,7 +147,7 @@ def classify_galaxy(image, model):
         logits = model(img_tensor)   # raw scores, one per class
         probs  = torch.softmax(logits, dim=1).numpy()[0]   # convert to probabilities
 
-    return {CLASS_NAMES[i]: float(probs[i]) for i in range(NUM_CLASSES)}
+    return {CLASS_NAMES[i]: float(probs[i]) for i in range(len(CLASS_NAMES))}
 
 
 # ==========================================
