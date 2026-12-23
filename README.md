@@ -19,16 +19,20 @@ An upgraded version of [AstroVision](https://github.com/zev-walker/Astrovision),
 
 All 5 galaxy classes classified correctly on real astronomical images:
 
-| Galaxy Type | Confidence |
-|---|---|
-| 🌀 Spiral Galaxy | 99.89% |
-| ⚪ Elliptical Galaxy | 81.42% |
-| 💫 Edge-on Disk | 100.00% |
-| 🌫️ Irregular Galaxy | 99.17% |
-| 💥 Merger | 99.99% |
+Validation accuracy: **92.9%** on 3,547 images held out from training.
 
-**Validation accuracy: 92.9%** — trained on 17,736 real galaxy images from the Galaxy10 DECals dataset.
+| Class             | Precision | Recall | F1    | Images |
+|-------------------|-----------|--------|-------|--------|
+| Spiral Galaxy     | 0.927     | 0.953  | 0.940 | 1300   |
+| Elliptical Galaxy | 0.928     | 0.952  | 0.940 | 984    |
+| Edge-on Disk      | 0.962     | 0.975  | 0.969 | 648    |
+| Irregular Galaxy  | 0.755     | 0.556  | 0.640 | 205    |
+| Merger            | 0.952     | 0.910  | 0.930 | 410    |
+| **Macro average** | 0.905     | 0.869  | 0.884 | 3547   |
 
+Irregular galaxies are the weakest class: the model finds only about 56% of them.
+
+![Confusion matrix](confusion_matrix.png)
 ---
 
 ## What Changed From AstroVision v1?
