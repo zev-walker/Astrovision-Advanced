@@ -60,17 +60,20 @@ CLASS_NAMES = ['Spiral Galaxy', 'Elliptical Galaxy', 'Edge-on Disk', 'Irregular 
 # ==========================================
 @st.cache_resource
 def get_valid_gemini_model(api_key):
-    """
-    Asks Google which Gemini models are available for this API key,
-    then picks the best one. Avoids hardcoded model names that go stale.
-    """
     try:
         genai.configure(api_key=api_key)
         models = list(genai.list_models())
-        preferences = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash"]
+        # Active free-tier text models as of Dec 2026
+        preferences = [
+            "gemini-3.5-flash-lite",
+            "gemini-3.8-flash",
+            "gemini-4-hydrogen",
+            "gemini-3.6-flash",
+        ]
         available = [
             m.name.replace("models/", "") for m in models
-            if 'generateContent' in m.supported_generation_methods
+            if "generateContent" in m.supported_generation_methods
+            and not any(bad in m.name.lower() for bad in ["tts", "audio", "image", "embedding", "live"])
         ]
         for pref in preferences:
             if pref in available:
