@@ -67,7 +67,7 @@ def get_valid_gemini_model(api_key):
     try:
         genai.configure(api_key=api_key)
         models = list(genai.list_models())
-        preferences = ["gemini-2.5-flash", "gemini-2.5-flash-001", "gemini-pro", "gemini-2.0-pro"]
+        preferences = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash"]
         available = [
             m.name.replace("models/", "") for m in models
             if 'generateContent' in m.supported_generation_methods
